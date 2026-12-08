@@ -18,3 +18,9 @@ venv/
 # Claves y entorno
 .env
 kaggle.json
+
+# Modelo final: pesos (se descargan, ver models/README.md) y salidas del entrenamiento
+models/modelo_final/
+train/salidas/
+*.pt
+*.zip
