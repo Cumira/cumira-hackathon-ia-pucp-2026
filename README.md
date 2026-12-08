@@ -10,7 +10,7 @@ Nuestra submission final (**0,51417** en el leaderboard público) mezcla dos red
 
 - **Qué es y cómo usarlo en el producto:** [`MODELO_FINAL.md`](MODELO_FINAL.md).
 - **Notebook que entrena el modelo y genera el `submission.csv`:** [`train/submission_notebook.ipynb`](train/submission_notebook.ipynb).
-- **Pesos:** [`models/README.md`](models/README.md). Enlace: [pegar aquí el enlace a `modelo_final.zip`].
+- **Pesos:** [`models/README.md`](models/README.md). Enlace: [`modelo_final.zip`](https://drive.google.com/file/d/10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW/view?usp=sharing).
 
 La guía de la plantilla se conserva a continuación. Las instrucciones para crear otro repositorio ya se completaron para este equipo. Antes de entregar, este README debe describir nuestro producto y sus pasos de reproducción.
 

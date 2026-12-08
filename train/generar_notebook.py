@@ -48,7 +48,7 @@ En Colab conviene guardar las salidas en Google Drive (ver la celda de configura
     celda("markdown", "## 1. Configuración"),
     celda("code", """
 MODO = "entrenar"            # "entrenar" o "pesos"
-ENLACE_PESOS = ""            # enlace a modelo_final.zip (ver models/README.md); solo para MODO = "pesos"
+ENLACE_PESOS = "https://drive.google.com/file/d/10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW/view?usp=sharing"  # enlace a modelo_final.zip (ver models/README.md); solo para MODO = "pesos"
 CARPETA_DATOS = None         # None: busca train.npz, test.npz, static.npz y sample_submission.csv
 CARPETA_SALIDAS = None       # None: train/salidas. En Colab, por ejemplo: "/content/drive/MyDrive/cumira_salidas"
 """),
