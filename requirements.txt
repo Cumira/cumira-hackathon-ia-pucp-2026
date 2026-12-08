@@ -1,6 +1,11 @@
-numpy>=1.24
-pandas>=2.0
+# Versiones con las que se entrenó y se generó la submission final
+# (Colab con GPU T4, Python 3.13.16, PyTorch 2.14.1 con CUDA 13.0).
+# En Colab o Kaggle, conservar el PyTorch con GPU que ya trae el entorno.
+numpy==2.4.6
+pandas==2.2.3
+torch==2.14.1
+# Notebook, producto y descarga de los pesos
 matplotlib>=3.7
 requests>=2.31
-torch>=2.1
 jupyter>=1.0
+gdown>=5.0

@@ -4,6 +4,14 @@ Repositorio público de desarrollo del equipo, generado desde la plantilla ofici
 
 **Estado inicial:** el notebook permite entrenar una CNN base; todavía no se han generado aquí pesos propios. La aplicación de ejemplo usa una interpolación de relleno que debemos reemplazar por el modelo final de Kaggle. Podemos mejorar el baseline o crear otro modelo.
 
+## Modelo final
+
+Nuestra submission final (**0,51417** en el leaderboard público) mezcla dos redes neuronales: 0,45 × una CNN y 0,55 × una GRU que recorre el día desde las 00 UTC. Cada una es el promedio de 40 entrenamientos. A la mezcla se le resta el error medio que tenía en junio, por hora y por píxel.
+
+- **Qué es y cómo usarlo en el producto:** [`MODELO_FINAL.md`](MODELO_FINAL.md).
+- **Notebook que entrena el modelo y genera el `submission.csv`:** [`train/submission_notebook.ipynb`](train/submission_notebook.ipynb).
+- **Pesos:** [`models/README.md`](models/README.md). Enlace: [pegar aquí el enlace a `modelo_final.zip`].
+
 La guía de la plantilla se conserva a continuación. Las instrucciones para crear otro repositorio ya se completaron para este equipo. Antes de entregar, este README debe describir nuestro producto y sus pasos de reproducción.
 
 ---
