@@ -9,7 +9,7 @@
 
 ## Equipo Cumira
 
-Daniel Casas (`DACS-SLL`) · Carlos Mamani (`CharlsMikhail`) · Abel Luciano (`abeluciano`)
+Daniel Casas (`DACS-SLL`) · Carlos Mamani (`CharlsMikhail`) · Abel Luciano (`abeluciano`) · Cristian Carrizales
 
 ## Probarlo en pocos pasos (Docker)
 
