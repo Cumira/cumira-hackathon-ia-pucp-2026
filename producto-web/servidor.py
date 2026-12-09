@@ -144,7 +144,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(base64.b64decode(item["base64"]))
                 return
-            elif url.path in ("/","/index.html") or url.path in {"/web/"+n for n in ("leaflet.css","leaflet.js","mapa.js","experiencia.js","ayrni.css","ayrni.js","elevaciones.js","relieve.jpg","marca.svg","inter.ttf","manrope.ttf")}:
+            elif url.path in ("/","/index.html") or url.path in {"/web/"+n for n in ("leaflet.css","leaflet.js","mapa.js","experiencia.js","ayrni.css","ayrni.js","elevaciones.js","relieve.jpg","marca.svg","portada.svg","inter.ttf","manrope.ttf")}:
                 name="index.html" if url.path in ("/","/index.html") else url.path.split("/")[-1]
                 self.reply(200,(ROOT/"web"/name).read_bytes(),mimetypes.guess_type(name)[0] or "application/octet-stream")
                 return
