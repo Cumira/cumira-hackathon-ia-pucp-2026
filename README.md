@@ -1,20 +1,53 @@
-# Cumira · Hackathon IA PUCP 2026
+# AYRNI · Cumira · Hackathon IA PUCP 2026
 
-**Aplicación web AYRNI** · [Instrucciones para levantar los cuatro servicios con Docker Compose](producto-web/README.md#ejecutar-en-docker).
+**AYRNI** ayuda a planificar entregas sanitarias con dron en la Cordillera Blanca (Huaraz, Áncash). El jefe de una microrred de salud pide un envío urgente desde el mapa: medicamentos, sangre o vacunas. El operador de drones recibe una ruta, una hora de salida y un dictamen: **apto**, **precaución** o **no despegar**. Ese dictamen se calcula con el pronóstico de humedad, temperatura y viento a **3 km** que produce nuestro modelo.
 
-Repositorio público de desarrollo del equipo, generado desde la plantilla oficial. Empezar por [INICIO_EQUIPO.md](INICIO_EQUIPO.md) para conocer el estado y las próximas tareas.
+- **Para quién:** coordinadores de logística sanitaria y pilotos de drones médicos o de rescate, y los jefes de microrred o postas rurales que piden el envío.
+- **Qué resuelve:** el GFS mezcla en una celda de 27 km el fondo del valle y las cumbres, y oculta el viento en las quebradas y el frío de los pasos altos. Con 3 km, el operador ve en qué tramo hay viento en contra, riesgo de hielo (bajo 0 °C con humedad alta) o frío que agota la batería. Elige otra ruta u otra hora antes de despegar.
+- **Video pitch:** [pegar enlace]
+- **Reporte del producto:** [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md)
 
-**Estado inicial:** el notebook permite entrenar una CNN base; todavía no se han generado aquí pesos propios. La aplicación de ejemplo usa una interpolación de relleno que debemos reemplazar por el modelo final de Kaggle. Podemos mejorar el baseline o crear otro modelo.
+## Equipo Cumira
 
-## Modelo final
+[completar con nombres] · Daniel (`DACS-SLL`) · Carlos Mijail Mamani Anccasi (`CharlsMikhail`) · Abel (`abeluciano`) · [completar]
 
-Nuestra submission final (**0,51417** en el leaderboard público) mezcla dos redes neuronales: 0,45 × una CNN y 0,55 × una GRU que recorre el día desde las 00 UTC. Cada una es el promedio de 40 entrenamientos. A la mezcla se le resta el error medio que tenía en junio, por hora y por píxel.
+## Probarlo en pocos pasos (Docker)
 
-- **Qué es y cómo usarlo en el producto:** [`MODELO_FINAL.md`](MODELO_FINAL.md).
-- **Notebook que entrena el modelo y genera el `submission.csv`:** [`train/submission_notebook.ipynb`](train/submission_notebook.ipynb).
-- **Pesos:** [`models/README.md`](models/README.md). Enlace: [`modelo_final.zip`](https://drive.google.com/file/d/10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW/view?usp=sharing).
+Necesita Docker con Compose v2, la data oficial de Kaggle (`static.npz` y `train.npz` en `data/`, ver [`data/README.md`](data/README.md)) y los pesos del modelo.
 
-La guía de la plantilla se conserva a continuación. Las instrucciones para crear otro repositorio ya se completaron para este equipo. Antes de entregar, este README debe describir nuestro producto y sus pasos de reproducción.
+```sh
+git clone https://github.com/Cumira/cumira-hackathon-ia-pucp-2026.git
+cd cumira-hackathon-ia-pucp-2026/producto-web
+pip install gdown
+gdown 10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW -O modelo_final.zip   # pesos del modelo final (364 MB)
+cp .env.example .env                                          # y escribir una contraseña en AYRNI_DB_PASSWORD
+docker compose up -d --build --wait
+```
+
+Abrir http://127.0.0.1:62333. El servicio `clima` descarga el GFS de Open-Meteo, corre el modelo y publica el pronóstico de 3 km cada 6 horas. El primer cálculo tarda unos minutos. Guía completa: [`producto-web/README.md`](producto-web/README.md).
+
+## El modelo
+
+Nuestra submission final (**0,51417** en el leaderboard público) mezcla dos redes neuronales: 0,45 × una CNN y 0,55 × una GRU que recorre el día desde las 00 UTC. Cada una es el promedio de 40 entrenamientos. A la mezcla se le resta el error medio que tenía en junio, por hora y por píxel. **El producto usa exactamente los mismos pesos:** el servicio `clima` rechaza cualquier zip cuyo manifiesto no sea el de Kaggle.
+
+- **Qué es y cómo usarlo:** [`MODELO_FINAL.md`](MODELO_FINAL.md).
+- **Notebook que entrena el modelo y genera el `submission.csv`:** [`train/submission_notebook.ipynb`](train/submission_notebook.ipynb). Se guardó con sus salidas; reproduce bit a bit el CSV enviado a Kaggle.
+- **Pesos:** [`models/README.md`](models/README.md), con enlace a [`modelo_final.zip`](https://drive.google.com/file/d/10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW/view?usp=sharing).
+
+## Estructura
+
+```text
+├── producto-web/      ← el producto AYRNI: interfaz, servidor, ruteo, servicio de clima y Docker Compose
+├── modelo/            ← el modelo final: receta, código de entrenamiento y predicción, descarga de pesos
+├── train/             ← submission_notebook.ipynb (entrena y genera el submission.csv)
+├── models/            ← dónde van los pesos y cómo descargarlos
+├── app/               ← ayudas de la plantilla para descargar el GFS de Open-Meteo
+├── data/              ← la data de Kaggle (no se sube)
+├── MODELO_FINAL.md
+└── REPORTE_PRODUCTO.md
+```
+
+**Regla de datos:** el modelo se entrenó solo con la data oficial de la competencia. Open-Meteo solo se usa en el producto.
 
 ---
 

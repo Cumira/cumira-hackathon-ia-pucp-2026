@@ -49,8 +49,12 @@ def descargar(enlace, carpeta=CARPETA_POR_DEFECTO):
     with tempfile.TemporaryDirectory() as temporal:
         zip_local = Path(temporal) / "modelo_final.zip"
         if "drive.google.com" in enlace:
+            import re
             import gdown   # pip install gdown
-            gdown.download(enlace, str(zip_local), quiet=False, fuzzy=True)
+            identificador = re.search(r"/d/([\w-]+)|[?&]id=([\w-]+)", enlace)
+            mf.motor.require(identificador is not None, f"Enlace de Google Drive sin identificador: {enlace}")
+            # Con el identificador funciona en gdown 4, 5 y 6 (la 6 ya no acepta fuzzy=True).
+            gdown.download(id=next(g for g in identificador.groups() if g), output=str(zip_local), quiet=False)
         else:
             import requests
             with requests.get(enlace, stream=True, timeout=60) as respuesta:

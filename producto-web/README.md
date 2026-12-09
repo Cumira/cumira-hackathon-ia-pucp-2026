@@ -4,14 +4,16 @@ Simulador de asistencia aérea humanitaria en Huaraz con dos roles sin login. El
 
 ## Ejecutar en Docker
 
-Necesita Git LFS, Docker con Compose v2 y acceso a los datos de la competencia. Desde una terminal descargue la rama y el archivo de pesos del ensamble.
+Necesita Docker con Compose v2, la data oficial de la competencia y los pesos del modelo final (`modelo_final.zip`, 364 MB, en Google Drive).
 
 ```sh
-git lfs install
-git clone --branch feature/ayrni-web-compose https://github.com/Cumira/cumira-hackathon-ia-pucp-2026.git
-cd cumira-hackathon-ia-pucp-2026
-git lfs pull
+git clone https://github.com/Cumira/cumira-hackathon-ia-pucp-2026.git
+cd cumira-hackathon-ia-pucp-2026/producto-web
+pip install gdown
+gdown 10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW -O modelo_final.zip
 ```
+
+El servicio `clima` solo acepta el zip si su `seleccion.json` es el de la submission de Kaggle (SHA-256 `e3ec073b…f32b57`).
 
 1. Descargue la [data oficial de Kaggle](../data/README.md) y coloque `static.npz` y `train.npz` en `data/`, junto a su README. Si ya tiene esos archivos en otra carpeta, indique la ruta en `DATOS` en el siguiente paso.
 2. Entre en `producto-web/` y copie `.env.example` a `.env` (PowerShell: `Copy-Item .env.example .env`; Linux/macOS: `cp .env.example .env`). Escriba una contraseña aleatoria en `AYRNI_DB_PASSWORD` antes del primer arranque. El puerto local predeterminado es 62333.

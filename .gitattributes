@@ -1,3 +1,2 @@
 modelo/motor.py -text
-producto-web/modelo_final.zip filter=lfs diff=lfs merge=lfs -text
 producto-web/modelo/motor.py -text
