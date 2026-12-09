@@ -1,5 +1,7 @@
 # Cumira · Hackathon IA PUCP 2026
 
+**Aplicación web AYRNI** · [Instrucciones para levantar los cuatro servicios con Docker Compose](producto-web/README.md#ejecutar-en-docker).
+
 Repositorio público de desarrollo del equipo, generado desde la plantilla oficial. Empezar por [INICIO_EQUIPO.md](INICIO_EQUIPO.md) para conocer el estado y las próximas tareas.
 
 **Estado inicial:** el notebook permite entrenar una CNN base; todavía no se han generado aquí pesos propios. La aplicación de ejemplo usa una interpolación de relleno que debemos reemplazar por el modelo final de Kaggle. Podemos mejorar el baseline o crear otro modelo.

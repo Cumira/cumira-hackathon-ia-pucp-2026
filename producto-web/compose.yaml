@@ -1,0 +1,70 @@
+name: ayrni
+services:
+  clima:
+    build:
+      context: .
+      dockerfile: Dockerfile.clima
+    volumes:
+      - "${DATOS:-../data}:/datos:ro"
+      - "${PESOS_CUMIRA:-./modelo_final.zip}:/pesos.zip:ro"
+      - "${CACHE_AYRNI:-./app/cache}:/cache"
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "127.0.0.1:${PUERTO:-62333}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+    restart: unless-stopped
+  backend:
+    build: .
+    environment:
+      PGHOST: db
+      PGDATABASE: ayrni
+      PGUSER: ayrni
+      PGPASSWORD: ${AYRNI_DB_PASSWORD:?Configure AYRNI_DB_PASSWORD en .env}
+      PORT: 8080
+      OPENBLAS_NUM_THREADS: 1
+    volumes:
+      - "${DATOS:-../data}:/datos:ro"
+      - "${CACHE_AYRNI:-./app/cache}:/cache"
+    networks: [default, almacenamiento]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health',timeout=3).read()"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ayrni
+      POSTGRES_DB: ayrni
+      POSTGRES_PASSWORD: ${AYRNI_DB_PASSWORD:?Configure AYRNI_DB_PASSWORD en .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks: [almacenamiento]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ayrni", "-d", "ayrni"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  postgres:
+networks:
+  almacenamiento:
+    internal: true
+

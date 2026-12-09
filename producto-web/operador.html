@@ -1,0 +1,17 @@
+<section id="preflight" class="card panel">
+<div class="panelhead"><h2>Revisión previa del operador</h2><a href="#history">Ir a la bitácora</a></div>
+<p class="sub">Registra el pedido y las verificaciones del ejercicio antes de iniciar el seguimiento simulado.</p>
+<div class="workgrid">
+<label>Tipo de misión<select id="tipo"><option>Traslado sanitario</option><option>Emergencia</option><option>Rescate simulado</option></select></label>
+<label>Contenido del envío<input id="contenido" maxlength="100" value="Kit sanitario de demostración"></label>
+<label>Documento o foto del kit<input id="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+</div><p id="adjunto" class="sub"></p><img id="thumb" hidden alt="Fotografía adjunta a la misión" style="max-width:180px;max-height:120px">
+<button id="ocr" type="button" disabled>Leer texto de la foto</button><label>Texto del documento para revisión<textarea id="ocrText" rows="2" maxlength="4000"></textarea></label>
+<h3>Espacio aéreo y permisos del ejercicio</h3><p id="airfield"></p>
+<p class="sub">Referencia parcial del área. El operador debe revisar cartas, avisos y coordinación aplicables a todo el recorrido. La ficha registra esa revisión en la simulación. <a href="https://eaip-peru.corpac.gob.pe/">AIP Perú · CORPAC</a> · <a href="https://www.gob.pe/institucion/mtc/normas-legales/8196915-012-2026-mtc">Reglamento RPAS · MTC</a></p>
+<div class="workgrid"><label>Permiso o coordinación simulada<select id="permiso"><option>Pendiente</option><option>Conforme en el ejercicio</option><option>Denegado</option></select></label><label>Referencia del permiso simulado<input id="referencia" maxlength="100" placeholder="Ej. SIM-001"></label></div>
+<label class="check"><input type="checkbox" id="aip"> Revisé el espacio aéreo y la coordinación aplicable al escenario.</label>
+<label class="check"><input type="checkbox" id="kitOk"> Revisé carga, batería, ruta y capacidad de retorno.</label>
+<label class="check"><input type="checkbox" id="ack"> Entiendo el dictamen y las alertas de esta simulación.</label>
+<div class="actions"><button id="record" type="button">Registrar evaluación</button><button id="approve" type="button">Dar visto bueno simulado</button></div><p id="flightMsg" role="status"></p></section>
+<section id="history" class="card panel"><h2>Bitácora del operador</h2><p class="sub">Misiones de este navegador. Cada evento registra hora y estado. El seguimiento se desarrolla por etapas simuladas.</p><div id="historyRows"></div></section>
