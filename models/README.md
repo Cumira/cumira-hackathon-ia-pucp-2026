@@ -4,7 +4,7 @@ Aquí van los **pesos del modelo final**: los mismos que generaron nuestra submi
 
 Son 80 archivos de pesos, uno por red entrenada (40 CNN y 40 GRU), más el archivo con la corrección de junio. En total pesan varios cientos de MB, más de los 100 MB que acepta GitHub. Por eso se publican en un solo archivo, `modelo_final.zip`, fuera del repositorio.
 
-**Enlace a los pesos:** [pegar aquí el enlace a `modelo_final.zip`]
+**Enlace a los pesos:** https://drive.google.com/file/d/10hEP7SwJyM3okPfA25rKEBSqrDIAR5JW/view?usp=sharing
 
 ## Descargarlos
 
