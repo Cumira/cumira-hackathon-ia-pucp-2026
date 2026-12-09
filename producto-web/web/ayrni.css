@@ -107,3 +107,14 @@ nav{border-color:var(--line)}nav a{color:var(--muted)}nav a.active,[data-theme=d
 .skid{left:30px;top:40px;width:4px;height:40px;border-radius:2px;background:#9aa7b4;transform:translateZ(-16px)}.skid.s2{left:86px}
 .shadow{left:20px;top:20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#00000033,transparent 70%);transform:translateZ(-40px)}
 @media(prefers-reduced-motion:reduce){.rig,.rotor b{animation:none}}
+/* ===== Portada ilustrada ===== */
+.hero{min-height:440px}
+.intro{display:flex;flex-direction:column;justify-content:center}
+.intro h1{font-size:clamp(36px,4.4vw,62px);margin:0 0 16px}
+.intro p{font-size:1.15rem;max-width:420px}
+.art{position:relative;min-height:300px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;right:22px;top:22px;background:#ffffffee;color:#0e2233;border-radius:12px;padding:10px 14px 10px 32px;box-shadow:0 6px 24px #0003}
+.chip b{display:block}.chip small{color:#52627a}
+.chip .dot{position:absolute;left:13px;top:16px;width:10px;height:10px;border-radius:50%;background:#18a46f;box-shadow:0 0 0 4px #18a46f33}
+@media(max-width:780px){.art{min-height:240px}.hero{min-height:0}}
