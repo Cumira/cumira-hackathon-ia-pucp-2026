@@ -4,7 +4,7 @@
 
 - **Para quién:** coordinadores de logística sanitaria y pilotos de drones médicos o de rescate, y los jefes de microrred o postas rurales que piden el envío.
 - **Qué resuelve:** el GFS mezcla en una celda de 27 km el fondo del valle y las cumbres, y oculta el viento en las quebradas y el frío de los pasos altos. Con 3 km, el operador ve en qué tramo hay viento en contra, riesgo de hielo (bajo 0 °C con humedad alta) o frío que agota la batería. Elige otra ruta u otra hora antes de despegar.
-- **Video pitch:** [pegar enlace]
+- **Video pitch:** https://youtu.be/CI0g6zfoXI0
 - **Reporte del producto:** [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md)
 
 ## Equipo Cumira

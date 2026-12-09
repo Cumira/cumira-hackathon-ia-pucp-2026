@@ -1,8 +1,8 @@
 # Reporte del producto · Cumira
 
 **Integrantes:** Daniel Casas (`DACS-SLL`) · Carlos Mamani (`CharlsMikhail`) · Abel Luciano (`abeluciano`) · Cristian Carrizales
-**Producto:** AYRNI. Se ejecuta en local con Docker; ver el [README](README.md#probarlo-en-pocos-pasos-docker). [Pegar enlace si se publica en línea]
-**Video pitch:** [pegar enlace]
+**Producto:** AYRNI. Se ejecuta en local con Docker; ver el [README](README.md#probarlo-en-pocos-pasos-docker).
+**Video pitch:** https://youtu.be/CI0g6zfoXI0
 
 ---
 
