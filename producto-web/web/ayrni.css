@@ -83,3 +83,27 @@ nav{border-color:var(--line)}nav a{color:var(--muted)}nav a.active,[data-theme=d
 .dictamen p{margin:4px 0 0}
 .more{margin-top:14px}.more>summary{color:var(--accent-strong)}
 @media(max-width:780px){.stats,.split{grid-template-columns:1fr}.rolechip{display:none}}
+/* ===== Fichas de drones ===== */
+.keyspecs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.keyspecs>div{background:var(--surface-2);border-radius:9px;padding:8px 10px}
+.keyspecs small{display:block;font-size:.78rem}.keyspecs b{font-size:1.15rem}
+.specs{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0 0;font-size:.9rem}
+.specs dt{color:var(--muted)}.specs dd{margin:0;font-weight:650;text-align:right}
+/* Dron 3D con CSS: gira solo y se puede arrastrar */
+.d3{height:150px;perspective:650px;display:grid;place-items:center;cursor:grab;touch-action:none;background:radial-gradient(circle at 50% 60%,var(--accent-soft),transparent 70%);border-radius:12px;margin:-6px -6px 8px}
+.d3:active{cursor:grabbing}
+.rig{--r:0deg;position:relative;width:120px;height:120px;transform-style:preserve-3d;transform:scale(var(--s)) rotateX(60deg) rotateZ(var(--r));animation:d3spin 14s linear infinite}
+.rig.held{animation:none}
+@keyframes d3spin{from{transform:scale(var(--s)) rotateX(60deg) rotateZ(0)}to{transform:scale(var(--s)) rotateX(60deg) rotateZ(360deg)}}
+.rig i{position:absolute;display:block;transform-style:preserve-3d}
+.hull{left:42px;top:42px;width:36px;height:36px;border-radius:11px;background:var(--c);transform:translateZ(var(--z));box-shadow:inset 0 0 0 1px #ffffff22}
+.eye{left:54px;top:40px;width:12px;height:7px;border-radius:4px;background:#3fd3be;transform:translateZ(10px)}
+.arm{left:56px;top:6px;width:8px;height:108px;border-radius:4px;background:#8796a6;transform:translateZ(6px) rotate(45deg)}.arm.a2{transform:translateZ(6px) rotate(-45deg)}
+.rotor{width:28px;height:28px;margin:-0px;transform:translateZ(13px)}
+.rotor::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffffff55 30%,#9fb3c455 60%,transparent 72%);border:1px solid #ffffff40}
+.rotor b{position:absolute;left:1px;top:12px;width:26px;height:4px;border-radius:2px;background:#e8eef3;animation:prop .18s linear infinite}
+@keyframes prop{to{transform:rotate(360deg)}}
+.pack{left:47px;top:47px;width:26px;height:26px;border-radius:5px;background:#e0a43a;transform:translateZ(-9px)}
+.skid{left:30px;top:40px;width:4px;height:40px;border-radius:2px;background:#9aa7b4;transform:translateZ(-16px)}.skid.s2{left:86px}
+.shadow{left:20px;top:20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#00000033,transparent 70%);transform:translateZ(-40px)}
+@media(prefers-reduced-motion:reduce){.rig,.rotor b{animation:none}}
