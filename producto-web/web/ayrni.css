@@ -123,3 +123,5 @@ nav{border-color:var(--line)}nav a{color:var(--muted)}nav a.active,[data-theme=d
 .art img{inset:-12% -10% -4% -10%;width:120%;height:116%;transform:rotateX(38deg) rotateZ(-8deg);transform-origin:50% 60%}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b2233 0%,transparent 28%);pointer-events:none}
 .chip{z-index:2}
+/* Menos margen a los costados */
+.bar,main{max-width:1600px;padding-left:clamp(14px,2.2vw,32px);padding-right:clamp(14px,2.2vw,32px)}
